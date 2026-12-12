@@ -1,13 +1,19 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int maxValue=Integer.MIN_VALUE;
+        int maxValue = Integer.MIN_VALUE;
+        int secondmaxValue = Integer.MIN_VALUE;
 
-        for(int i=0;i<nums.length;i++){
-            for(int j=i+1;j<nums.length;j++){
-                maxValue=Math.max(maxValue,(nums[i]-1)*(nums[j]-1));
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] >= maxValue) {
+                secondmaxValue = maxValue;
+                maxValue = nums[i];
+            }
+            else if(nums[i]>secondmaxValue){
+                secondmaxValue=nums[i];
             }
         }
 
-        return maxValue;
+
+        return (maxValue - 1) * (secondmaxValue-1);
     }
 }
