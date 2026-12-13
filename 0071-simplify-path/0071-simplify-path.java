@@ -2,28 +2,23 @@ class Solution {
     public String simplifyPath(String path) {
         String[] dirs = path.split("/");
         Deque<String> stack = new ArrayDeque<>();
-        Deque<String> ansStack = new ArrayDeque<>();
 
         for (String dir : dirs) {
-            if (dir.equals("") || dir.equals("."))
-                continue;
+            if (dir.isEmpty() || dir.equals(".")) continue;
 
             if (dir.equals("..")) {
-                if (stack.isEmpty()) continue;
-                else stack.pop();
+                if (!stack.isEmpty()) stack.pop();
             } else {
                 stack.push(dir);
             }
         }
 
-        while (!stack.isEmpty())
-            ansStack.push(stack.pop());
+        if (stack.isEmpty()) return "/";
 
         StringBuilder simplePath = new StringBuilder();
-        for (String dir : ansStack) {
-            simplePath.append("/");
-            simplePath.append(dir);
+        while (!stack.isEmpty()) {
+            simplePath.insert(0, "/" + stack.pop());
         }
-        return (ansStack.isEmpty())?"/":simplePath.toString();
+        return simplePath.toString();
     }
 }
