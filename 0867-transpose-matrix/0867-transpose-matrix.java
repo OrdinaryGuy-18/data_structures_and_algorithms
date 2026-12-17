@@ -1,0 +1,15 @@
+class Solution {
+    public int[][] transpose(int[][] matrix) {
+        int totalRows = matrix.length;
+        int totalCols = matrix[0].length;
+
+        int[][] result = new int[totalCols][totalRows];
+        for (int row = 0; row < totalRows; row++) {
+            for (int col = 0; col < totalCols; col++) {
+                result[col][row] = matrix[row][col];
+            }
+        }
+
+        return result;
+    }
+}
