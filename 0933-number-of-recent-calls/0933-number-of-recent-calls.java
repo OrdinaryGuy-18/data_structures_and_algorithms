@@ -7,12 +7,8 @@ class RecentCounter {
     public int ping(int t) {
         requests.offer(t);
         int leftRange=t-3000;
-        int rightRange=t;
-        int totalReqs=0;
-        for(Integer request:requests){
-            if(request>=leftRange && request<=rightRange) totalReqs++;
-        }
-        return totalReqs;
+        while(!requests.isEmpty() && requests.peek()<leftRange) requests.poll();
+        return requests.size();
     }
 }
 
